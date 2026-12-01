@@ -255,6 +255,8 @@
   .gallery figure.fit img{object-fit:contain;padding:10px}
   .gallery figure.fit:hover img{transform:none}
   .gallery figure:last-child:nth-child(odd){grid-column:1 / -1;aspect-ratio:16/9}
+  .gallery.tall figure{aspect-ratio:3/4}
+  .gallery.tall figure:last-child:nth-child(odd){aspect-ratio:4/3}
   .g-empty{margin-top:40px;padding:26px;border:1px dashed #a7dfb7;border-radius:12px;font:400 12.5px var(--mono);color:var(--muted);text-align:center}
   .d-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
   .tags{font:400 12px var(--mono);color:var(--muted)}
@@ -461,7 +463,12 @@ const ITEMS = [
     body:'Part-time in Milan, I buy, test, refurbish where needed and resell <b>flame spray equipment</b>, both <b>powder and wire torches</b>, including <b>Metco 10E</b> and <b>14M</b> guns. I set them up, check their performance and troubleshoot them using the manufacturers\' manuals. I keep a <b>library of handbooks</b> covering wire, powder and plasma spray systems.',
     points:['Sourcing used powder and wire flame spray torches, including Metco 10E and 14M','Set-up, performance checks and troubleshooting','Refurbishment where needed','Guided by the manufacturers\' manuals','Library of wire, powder and plasma spray handbooks'],
     facts:[['Role','Self-employed · Part-time'],['Since','May 2025'],['Where','Milan'],['Equipment','Powder & wire torches']],
-    tags:['Thermal Spray','Equipment Testing','Refurbishment'], photos:4 },
+    tags:['Thermal Spray','Equipment Testing','Refurbishment'],
+    coverAlt:'Metco Type 10E flame spray gun held in hand', coverRatio:'16/10', galleryClass:'tall',
+    gallery:[
+      {alt:'Metco ThermoSpray EP-2 gun with its components'},
+      {alt:'Metco Type 2GF flowmeter for oxygen and fuel'},
+      {alt:'Flame Spray Handbook volumes and an open Metco News, August 1940'}] },
 
   { id:'tapco', card:true, kind:'Industry · Testing & Inspection', date:'Jun 2025',
     name:'TAPCO & Boldrocchi', ph:['Test','Turboblower','2025'],
@@ -587,7 +594,7 @@ const ITEMS = [
 const byId = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const real = id => byId[id].alias ? byId[byId[id].alias] : byId[id];
 const ORDER = ITEMS.filter(i=>!i.alias).map(i=>i.id);
-const IMG_VERSION = '2026-11-26b';   // bump whenever photos in img/ are replaced or renumbered, so browsers don't show stale copies
+const IMG_VERSION = '2026-12-01c';   // bump whenever photos in img/ are replaced or renumbered, so browsers don't show stale copies
 const img = (id,n) => `img/${id}-${n}.jpg?v=${IMG_VERSION}`;
 const galleryOf = it => it.gallery ? it.gallery.map((g,i)=>({n:i+2,...g})) : Array.from({length:it.photos||1},(_,i)=>({n:i+2}));
 const phHTML = p => `<div class="ph"><div class="ring"></div><div class="cap"><span>${p[1]}</span><span></span></div><div class="big">${p[0]}</div><div class="cap"><span></span><span>${p[2]}</span></div></div>`;
@@ -626,7 +633,7 @@ function render(it){
       <ul class="d-list">${it.points.map(p=>`<li>${p}</li>`).join('')}</ul>
       <div class="facts">${it.facts.map(f=>`<div><span class="label">${f[0]}</span>${f[1]}</div>`).join('')}</div>
     </div>
-    <div class="gallery" id="gallery">${gallery.map(g=>`<figure${g.fit==='contain'?' class="fit"':''}><img src="${img(it.id,g.n)}" alt="${g.alt||it.name+' photo '+g.n}" loading="lazy" onerror="this.parentNode.remove();checkGallery()"></figure>`).join('')}</div>
+    <div class="gallery${it.galleryClass?' '+it.galleryClass:''}" id="gallery">${gallery.map(g=>`<figure${g.fit==='contain'?' class="fit"':''}><img src="${img(it.id,g.n)}" alt="${g.alt||it.name+' photo '+g.n}" loading="lazy" onerror="this.parentNode.remove();checkGallery()"></figure>`).join('')}</div>
     <div class="d-foot">
       <div class="tags">${it.tags.join('<i>/</i>')}</div>
       ${it.link ? `<button class="report" data-open="${it.link}">See ${byId[it.link].name.split(',')[0]} →</button>`
