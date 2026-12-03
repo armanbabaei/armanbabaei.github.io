@@ -162,7 +162,8 @@
   .card-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
   /* featured card: spans the whole row, photo left and text right */
   .card.wide{grid-column:1 / -1;flex-direction:row}
-  .card.wide .thumb{flex:0 0 62%;aspect-ratio:auto;min-height:320px}
+  .card.wide .thumb{flex:0 0 62%;aspect-ratio:2/1;min-height:0}   /* tall enough to show the whole car */
+  .card.wide:hover .thumb img{transform:none}
   .card.wide .card-body{padding:30px 32px;justify-content:center}
   .card.wide h3{font-size:clamp(22px,2vw,28px);margin:16px 0 12px}
   .card.wide p{flex:0 0 auto;font-size:15.5px;max-width:42ch}
@@ -255,6 +256,8 @@
   .gallery figure.fit img{object-fit:contain;padding:10px}
   .gallery figure.fit:hover img{transform:none}
   .gallery figure:last-child:nth-child(odd){grid-column:1 / -1;aspect-ratio:16/9}
+  .gallery.trio{grid-template-columns:repeat(3,1fr)}
+  .gallery.trio figure,.gallery.trio figure:last-child:nth-child(odd){grid-column:auto;aspect-ratio:3/4}
   .gallery.tall figure{aspect-ratio:3/4}
   .gallery.tall figure:last-child:nth-child(odd){aspect-ratio:4/3}
   .g-empty{margin-top:40px;padding:26px;border:1px dashed #a7dfb7;border-radius:12px;font:400 12.5px var(--mono);color:var(--muted);text-align:center}
@@ -285,8 +288,12 @@
     .portrait{width:clamp(140px,34vw,220px);box-shadow:0 0 0 7px var(--white),0 0 0 8px var(--line),0 24px 50px -26px rgba(15,61,38,.5)}
     .d-cols{grid-template-columns:1fr;gap:20px}
   }
+  @media (max-width:1100px){
+    .card.wide{flex-direction:column}
+    .card.wide .thumb{flex:none}
+  }
   @media (max-width:620px){
-    .grid,.gallery{grid-template-columns:1fr}
+    .grid,.gallery,.gallery.trio{grid-template-columns:1fr}
     .card.wide{flex-direction:column}
     .card.wide .thumb{flex:none;aspect-ratio:16/10;min-height:0}
     .card.wide .card-body{padding:18px 20px 20px}
@@ -478,8 +485,9 @@ const ITEMS = [
     points:['Client technical representative for TAPCO','Inspected the performance tests of a turboblower','At the manufacturer\'s test facility (Boldrocchi), Italy'],
     facts:[['Role','Test Inspector (Client Technical Representative)'],['When','June 2025'],['Where','Boldrocchi test facility, Italy']],
     tags:['Performance Testing','Turboblower','Inspection'],
-    coverAlt:'Test bed at the Boldrocchi test facility',
+    coverAlt:'MTB logo, as worn on the Boldrocchi hard hat', coverRatio:'16/10', galleryClass:'trio',
     gallery:[
+      {alt:'Test bed at the Boldrocchi test facility'},
       {alt:'On site at Boldrocchi in a hard hat'},
       {alt:'Test control room overlooking the test hall'}] },
 
@@ -594,7 +602,7 @@ const ITEMS = [
 const byId = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const real = id => byId[id].alias ? byId[byId[id].alias] : byId[id];
 const ORDER = ITEMS.filter(i=>!i.alias).map(i=>i.id);
-const IMG_VERSION = '2026-12-01c';   // bump whenever photos in img/ are replaced or renumbered, so browsers don't show stale copies
+const IMG_VERSION = '2026-12-01d';   // bump whenever photos in img/ are replaced or renumbered, so browsers don't show stale copies
 const img = (id,n) => `img/${id}-${n}.jpg?v=${IMG_VERSION}`;
 const galleryOf = it => it.gallery ? it.gallery.map((g,i)=>({n:i+2,...g})) : Array.from({length:it.photos||1},(_,i)=>({n:i+2}));
 const phHTML = p => `<div class="ph"><div class="ring"></div><div class="cap"><span>${p[1]}</span><span></span></div><div class="big">${p[0]}</div><div class="cap"><span></span><span>${p[2]}</span></div></div>`;
