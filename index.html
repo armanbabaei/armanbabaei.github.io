@@ -270,7 +270,14 @@
   .report.soon{font-style:italic;color:var(--soft);text-transform:none;letter-spacing:0}
   .lightbox{position:fixed;inset:0;z-index:100;background:rgba(3,19,11,.9);display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out}
   .lightbox.show{display:flex}
-  .lightbox img{max-height:100%;border-radius:8px}
+  .lightbox img{max-height:100%;max-width:100%;border-radius:8px;cursor:default;user-select:none}
+  .lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(240,250,243,.25);background:rgba(3,19,11,.55);color:#f0faf3;font:400 22px var(--mono);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+  .lb-btn:hover,.lb-btn:focus-visible{background:rgba(3,19,11,.85);border-color:var(--accent-2);color:var(--accent-2)}
+  .lb-prev{left:max(14px,1.5vw)} .lb-next{right:max(14px,1.5vw)}
+  .lb-close{top:18px;right:18px;transform:none;width:44px;height:44px;font-size:18px}
+  .lb-count{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font:400 12px var(--mono);letter-spacing:.12em;color:#a8dcb8}
+  .lightbox.single .lb-prev,.lightbox.single .lb-next,.lightbox.single .lb-count{display:none}
+  @media (max-width:620px){ .lb-btn{width:42px;height:42px;font-size:18px;background:rgba(3,19,11,.7)} .lb-prev{left:8px} .lb-next{right:8px} }
 
   /* ---------- reveal ---------- */
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease}
@@ -406,7 +413,7 @@
   </div>
   <div class="p-inner" id="p-inner"></div>
 </aside>
-<div class="lightbox" id="lightbox"><img alt=""></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer"><img alt=""><button class="lb-btn lb-prev" type="button" aria-label="Previous photo">←</button><button class="lb-btn lb-next" type="button" aria-label="Next photo">→</button><button class="lb-btn lb-close" type="button" aria-label="Close photo">✕</button><span class="lb-count"></span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
   <span class="label">Cookies</span>
@@ -671,6 +678,7 @@ function openItem(id, push=true){
   setTimeout(()=>document.getElementById('close').focus({preventScroll:true}),50);
 }
 function closePanel(fromHistory=false){
+  document.getElementById('lightbox').classList.remove('show');
   if(!body.classList.contains('open')) return;
   body.classList.remove('open','locked'); current=null;
   if(!fromHistory){ if(pushed){ pushed=false; history.back(); } else history.replaceState(null,'',location.pathname); }
@@ -679,17 +687,35 @@ function step(d){ const i=ORDER.indexOf(current); openItem(ORDER[(i+d+ORDER.leng
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-open]'); if(t){ e.preventDefault(); openItem(t.dataset.open, !body.classList.contains('open')); if(body.classList.contains('open')) history.replaceState({p:current},'','#/'+current); return; }
-  const g=e.target.closest('.gallery img, .hero-img img'); if(g){ const lb=document.getElementById('lightbox'); lb.querySelector('img').src=g.src; lb.classList.add('show'); }
+  const g=e.target.closest('.gallery img, .hero-img img'); if(g) openLightbox(g);
 });
-document.getElementById('lightbox').onclick=e=>e.currentTarget.classList.remove('show');
+/* photo viewer: arrows / keys / swipe move through the photos of the open panel */
+const lb=document.getElementById('lightbox'), lbImg=lb.querySelector('img');
+let lbList=[], lbIdx=0;
+function lbShow(){ const im=lbList[lbIdx]; lbImg.src=im.src; lbImg.alt=im.alt||''; lb.querySelector('.lb-count').textContent=`${lbIdx+1} / ${lbList.length}`; }
+function openLightbox(g){
+  lbList=[...document.querySelectorAll('.hero-img img, .gallery img')].filter(i=>i.offsetParent && !(i.complete && !i.naturalWidth));
+  lbIdx=Math.max(0,lbList.indexOf(g)); lb.classList.toggle('single',lbList.length<2); lbShow(); lb.classList.add('show');
+}
+function lbStep(d){ if(lbList.length<2) return; lbIdx=(lbIdx+d+lbList.length)%lbList.length; lbShow(); }
+const lbClose=()=>lb.classList.remove('show');
+lb.onclick=e=>{ if(e.target===lb) lbClose(); };
+lb.querySelector('.lb-prev').onclick=()=>lbStep(-1);
+lb.querySelector('.lb-next').onclick=()=>lbStep(1);
+lb.querySelector('.lb-close').onclick=lbClose;
+let lbX=null;
+lb.addEventListener('touchstart',e=>{ lbX=e.touches[0].clientX; },{passive:true});
+lb.addEventListener('touchend',e=>{ if(lbX===null) return; const dx=e.changedTouches[0].clientX-lbX; lbX=null; if(Math.abs(dx)>45) lbStep(dx<0?1:-1); });
 document.getElementById('close').onclick=()=>closePanel();
 document.getElementById('scrim').onclick=()=>closePanel();
 document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
 document.addEventListener('keydown',e=>{
   if(!body.classList.contains('open')) return;
-  if(e.key==='Escape'){ const lb=document.getElementById('lightbox'); lb.classList.contains('show')?lb.classList.remove('show'):closePanel(); }
-  if(e.key==='ArrowRight') step(1); if(e.key==='ArrowLeft') step(-1);
+  const lbOpen=lb.classList.contains('show');
+  if(e.key==='Escape'){ lbOpen?lbClose():closePanel(); }
+  if(e.key==='ArrowRight'){ e.preventDefault(); lbOpen?lbStep(1):step(1); }
+  if(e.key==='ArrowLeft'){ e.preventDefault(); lbOpen?lbStep(-1):step(-1); }
 });
 window.addEventListener('popstate',()=>{
   const m=location.hash.match(/^#\/(.+)/);
