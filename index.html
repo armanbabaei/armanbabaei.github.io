@@ -452,8 +452,9 @@ const ITEMS = [
     facts:[['Role','MSc Candidate'],['Where','Politecnico di Milano'],['Advisor','Prof. Antonio Mattia Grande'],['Co-advisor','Marco Bona'],
            ['Material','AA2024-RAM2 (Elementum 3D), LPBF'],['Tests','Tensile · Fatigue crack growth · Axial fatigue'],['Analysis','SEM fractography · EBSD']],
     tags:['Additive Manufacturing','Heat Treatment','Fatigue & Fracture','Metal Matrix Composites'],
-    coverAlt:'SEM image of the crack on the polished side of a crack growth specimen after pre-cracking, growing from the notch root', coverRatio:'1280/802',
+    coverAlt:'Politecnico di Milano logo', coverRatio:'16/10',
     gallery:[
+      {alt:'SEM image of the crack on the polished side of a crack growth specimen after pre-cracking, growing from the notch root'},
       {alt:'Test setup: specimen fixture in an MTS 647 hydraulic wedge grip', fit:'contain'},
       {alt:'Crack growth specimen geometry with its dimensions marked (37 mm long, W = 10 mm, B = 4 mm, 4 mm notch)', fit:'contain'},
       {alt:'Resin-mounted samples prepared for microscopy'},
@@ -468,8 +469,9 @@ const ITEMS = [
     points:['Sourcing used powder and wire flame spray torches, including Metco 10E and 14M','Set-up, performance checks and troubleshooting','Refurbishment where needed','Guided by the manufacturers\' manuals','Library of wire, powder and plasma spray handbooks'],
     facts:[['Role','Self-employed · Part-time'],['Since','May 2025'],['Where','Milan'],['Equipment','Powder & wire torches']],
     tags:['Thermal Spray','Equipment Testing','Refurbishment'],
-    coverAlt:'Metco Type 10E flame spray gun held in hand', coverRatio:'16/10', galleryClass:'tall',
+    coverAlt:'Oerlikon logo', coverRatio:'16/10', galleryClass:'tall',
     gallery:[
+      {alt:'Metco Type 10E flame spray gun held in hand'},
       {alt:'Metco ThermoSpray EP-2 gun with its components'},
       {alt:'Metco Type 2GF flowmeter for oxygen and fuel'},
       {alt:'Flame Spray Handbook volumes and an open Metco News, August 1940'}] },
@@ -496,8 +498,9 @@ const ITEMS = [
     points:['Fitted aftermarket high-performance components','Machined valves and pistons to meet clearances','Milled valve pockets on competition pistons for an aftermarket camshaft','Made a custom camshaft pulley','Designed and CNC-machined a torque plate for boring the cylinders','Built a fixture for milling and boring V-engines'],
     facts:[['Result','+38% power output'],['Tools','Inventor · CNC · Manual machines']],
     tags:['Engine Tuning','CNC Machining','Fixture Design'],
-    coverAlt:'The Peugeot 206 with the upgraded TU5 engine',
+    coverAlt:'Peugeot logo', coverRatio:'16/10',
     gallery:[
+      {alt:'The Peugeot 206 with the upgraded TU5 engine'},
       {alt:'Engine bay of the upgraded TU5'},
       {alt:'Piston crown with milled valve pockets'},
       {alt:'Piston measured and marked for fitting'},
@@ -513,8 +516,9 @@ const ITEMS = [
     points:['Ran the workshop independently after one month of training','3-axis CNC milling on a Siemens 810D controller (G/M code)','CAM in Autodesk PowerMill, CAD in Autodesk Inventor','Produced fixtures and engine parts','Plastic injection moulds, including in cast iron','Reverse-engineered parts','Related projects: competition brake disc and wind-tunnel flange, both CNC-machined'],
     facts:[['Role','CNC Programmer & Machinist (Co-op)'],['Where','Independent workshop, Iran'],['When','Jul 2021 – Mar 2022'],['Software','PowerMill · Inventor']],
     tags:['CNC / CAM','Reverse Engineering','Tooling'],
-    coverAlt:'DMC 635 V CNC milling machine in the workshop',
+    coverAlt:'CNC milling icon', coverRatio:'16/10',
     gallery:[
+      {alt:'DMC 635 V CNC milling machine in the workshop'},
       {alt:'Engraving a logo on a CNC-milled part'},
       {alt:'Milling with coolant'},
       {alt:'Drilling a part held in the vise'},
@@ -535,8 +539,9 @@ const ITEMS = [
     points:['Lowered the drag coefficient with fairings and 3D shape optimisation','Truck geometry with side skirts','Computational domain sized on the truck length L: 8L long, 2.25L wide and 2.25L high','CFD in ANSYS Fluent','Post-processing in ParaView: velocity vectors and Q-criterion vortex structures'],
     facts:[['Vehicle','European heavy-duty truck'],['Goal','Lower drag coefficient'],['Software','ANSYS Fluent · ParaView']],
     tags:['CFD','Aerodynamics','Drag Reduction'],
-    coverAlt:'Truck CFD: velocity vectors in the gap between cab and trailer',
+    coverAlt:'Truck illustration', coverRatio:'16/10',
     gallery:[
+      {alt:'Truck CFD: velocity vectors in the gap between cab and trailer', fit:'contain'},
       {alt:'Truck CFD: vortex structures (Q-criterion)', fit:'contain'},
       {alt:'Truck model with side skirts', fit:'contain'},
       {alt:'CFD domain, sized relative to the truck length L', fit:'contain'}] },
@@ -558,8 +563,9 @@ const ITEMS = [
     points:['Diagnosed high oil consumption, exhaust smoke and a check-engine fault','Full cylinder head overhaul','New piston rings and bearings','Cleaned the oil passages','Repaired body damage (bumper, fog light)','Passed the Italian revisione with all faults fixed'],
     facts:[['When','2026'],['Where','Milan'],['Car','Audi A3 1.2 TFSI (2011)']],
     tags:['Engine Rebuild','Diagnostics','Bodywork'], link:'tu5',
-    coverAlt:'The Audi A3 in the workshop',
+    coverAlt:'Audi logo', coverRatio:'16/10',
     gallery:[
+      {alt:'The Audi A3 in the workshop'},
       {alt:'Engine with the cylinder head removed, pistons in the bores'},
       {alt:'Pistons and connecting rods removed from the engine'},
       {alt:'Disassembled engine parts in a cleaning basket'},
@@ -620,7 +626,7 @@ const ITEMS = [
 const byId = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const real = id => byId[id].alias ? byId[byId[id].alias] : byId[id];
 const ORDER = ITEMS.filter(i=>!i.alias).map(i=>i.id);
-const IMG_VERSION = '2026-12-09e';   // bump whenever photos in img/ are replaced or renumbered, so browsers don't show stale copies
+const IMG_VERSION = '2026-12-09f';   // bump whenever photos in img/ are replaced or renumbered, so browsers don't show stale copies
 const img = (id,n) => `img/${id}-${n}.jpg?v=${IMG_VERSION}`;
 const galleryOf = it => it.gallery ? it.gallery.map((g,i)=>({n:i+2,...g})) : Array.from({length:it.photos||1},(_,i)=>({n:i+2}));
 const phHTML = p => `<div class="ph"><div class="ring"></div><div class="cap"><span>${p[1]}</span><span></span></div><div class="big">${p[0]}</div><div class="cap"><span></span><span>${p[2]}</span></div></div>`;
