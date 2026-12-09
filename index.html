@@ -184,9 +184,7 @@
   .ph .ring::after{content:"";position:absolute;inset:14%;border:1px dashed rgba(22,163,74,.45);border-radius:50%}
 
   /* ---------- about + path ---------- */
-  #about{background:var(--white);padding:clamp(90px,10vw,130px) var(--pad);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px}
-  .disc{list-style:none;margin-top:28px}
-  .disc li{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:9px 0;border-bottom:1px solid var(--line)}
+  #about{background:var(--white);padding:clamp(90px,10vw,130px) var(--pad);}
   .statement{font:600 clamp(30px,3.8vw,50px)/1.12 var(--sans);letter-spacing:-.03em;max-width:20ch}
   .path-head{margin:56px 0 8px;display:flex;justify-content:space-between}
   .path{border-top:1px solid var(--line)}
@@ -202,8 +200,8 @@
   /* ---------- contact ---------- */
   #contact{background:var(--navy);color:#f0faf3;min-height:80vh;padding:clamp(90px,10vw,130px) var(--pad) 80px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;align-items:center}
   #contact .label{color:#7fc496}
-  .c-small{font:400 clamp(30px,3.6vw,46px)/1 var(--serif);color:#a8dcb8;margin-top:26px}
-  .c-big{font:500 clamp(84px,12vw,150px)/.95 var(--serif);letter-spacing:-.02em;margin:4px 0 34px}
+  .c-small{font:400 clamp(30px,3.6vw,46px)/1 var(--serif);color:#a8dcb8}
+  .c-big{font:500 clamp(50px,7.2vw,112px)/.98 var(--serif);letter-spacing:-.02em;margin:4px 0 34px}
   .c-big span{color:var(--accent-2)}
   .c-p{color:#a8dcb8;max-width:46ch}
   .email{display:inline-flex;gap:12px;align-items:center;font:500 clamp(17px,1.8vw,22px) var(--mono);margin-top:40px;color:#f0faf3}
@@ -362,18 +360,8 @@
 
 <!-- ============ ABOUT + PATH ============ -->
 <section id="about">
-  <div>
-    <div class="label">About</div>
-    <ul class="disc">
-      <li>Additive Manufacturing</li>
-      <li>Thermal Spray</li>
-      <li>CNC Machining &amp; CAM</li>
-      <li>Testing &amp; Inspection</li>
-      <li>Propulsion &amp; CFD</li>
-    </ul>
-  </div>
   <div class="reveal">
-    <p class="statement">I build things that <em>have to work</em>: in the lab, on the shop floor and at the test bench.</p>
+    <p class="statement">From the lab bench to the shop floor, I make things <em>work</em>.</p>
     <div class="path-head"><span class="label">Experience &amp; Education</span><span class="label">Open →</span></div>
     <div class="path" id="path"></div>
   </div>
@@ -382,18 +370,17 @@
 <!-- ============ CONTACT ============ -->
 <section id="contact">
   <div>
-    <div class="label">Contact</div>
-    <div class="c-small">Let's make it</div>
-    <div class="c-big">work<span>.</span></div>
-    <p class="c-p">Precise in the lab. Practical on the shop floor.<br>Open to roles in thermal spray, field service, manufacturing and aerospace across Europe.</p>
+    <div class="c-small">Fearless start.</div>
+    <div class="c-big">Unstoppable finish<span>.</span></div>
+    <p class="c-p">I break through obstacles, never let anything stop me, and deliver fast with the best result.</p>
     <button class="email" id="email" aria-live="polite"><span id="email-text">Show email address</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
       <span class="copied" id="copied">copied</span>
     </button>
   </div>
   <div class="side">
-    <div>Milan, Italy<br><span class="live"><i></i>Open to opportunities</span></div>
-    <div><span class="label">Currently</span>MSc · Aeronautical Engineering<br>Politecnico di Milano</div>
+    <div>Milan, Italy<br>Netherlands work permit applied</div>
+    <div><span class="label">Currently</span><span class="live"><i></i>Open to opportunities</span></div>
     <div><span class="label">Thesis</span>Heat-treatment strategies for<br>LPBF AA2024-RAM2 aluminium</div>
     <div><span class="label">Languages &amp; licence</span>Persian · English C1 · Italian B1<br>Arabic A2 · Dutch A1 (learning)<br>Driving licence A, B</div>
   </div>
@@ -526,9 +513,9 @@ const ITEMS = [
       {alt:'The finished cross-drilled brake disc'},
       {alt:'The brake disc fitted on the car'},
       {alt:'NACA 0015 wing section with pressure taps'},
-      {alt:'TU5 torque plate, machined on the CNC'},
+      {alt:'The V-engine fixture on the machine'},
       {alt:'Parts of the fixture for milling and boring V-engines'},
-      {alt:'The V-engine fixture on the machine'}] },
+      {alt:'TU5 torque plate, machined on the CNC'}] },
 
   { id:'simulation', card:true, kind:'Academic · Aerodynamics', date:'',
     name:'Heavy-Duty Truck Drag Reduction', ph:['C<sub style="font-size:.45em">d</sub>','CFD','Truck'],
@@ -623,7 +610,7 @@ const ITEMS = [
 const byId = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const real = id => byId[id].alias ? byId[byId[id].alias] : byId[id];
 const ORDER = ITEMS.filter(i=>!i.alias).map(i=>i.id);
-const IMG_VERSION = '2026-12-09c';   // bump whenever photos in img/ are replaced or renumbered, so browsers don't show stale copies
+const IMG_VERSION = '2026-12-09e';   // bump whenever photos in img/ are replaced or renumbered, so browsers don't show stale copies
 const img = (id,n) => `img/${id}-${n}.jpg?v=${IMG_VERSION}`;
 const galleryOf = it => it.gallery ? it.gallery.map((g,i)=>({n:i+2,...g})) : Array.from({length:it.photos||1},(_,i)=>({n:i+2}));
 const phHTML = p => `<div class="ph"><div class="ring"></div><div class="cap"><span>${p[1]}</span><span></span></div><div class="big">${p[0]}</div><div class="cap"><span></span><span>${p[2]}</span></div></div>`;
