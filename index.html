@@ -498,7 +498,15 @@ const ITEMS = [
     body:'I upgraded a TU5 engine with aftermarket parts and machined the rest to make them work together. To bore the cylinders accurately, I designed a <b>torque-plate fixture</b> that simulates the clamping of the cylinder-head bolts. The result was a <b>38% gain in power</b>.',
     points:['Fitted aftermarket high-performance components','Machined valves and pistons to meet clearances','Milled valve pockets on competition pistons for an aftermarket camshaft','Made a custom camshaft pulley','Designed and CNC-machined a torque plate for boring the cylinders','Built a fixture for milling and boring V-engines'],
     facts:[['Result','+38% power output'],['Tools','Inventor · CNC · Manual machines']],
-    tags:['Engine Tuning','CNC Machining','Fixture Design'], photos:4 },
+    tags:['Engine Tuning','CNC Machining','Fixture Design'],
+    coverAlt:'The Peugeot 206 with the upgraded TU5 engine',
+    gallery:[
+      {alt:'Engine bay of the upgraded TU5'},
+      {alt:'Piston crown with milled valve pockets'},
+      {alt:'Piston measured and marked for fitting'},
+      {alt:'Machined valves'},
+      {alt:'Cylinder-head ports'},
+      {alt:'CNC-machined TU5 torque plate'}] },
 
   { id:'cnc', card:true, kind:'Industry · Manufacturing', date:'Jul 2021 – Mar 2022',
     name:'CNC Programmer & Machinist · Co-op', ph:['G01','3-axis milling','CNC'],
@@ -507,7 +515,20 @@ const ITEMS = [
     body:'After one month of training I was running an independent manufacturing workshop on my own, on both <b>CNC and manual machines</b>. I programmed and operated 3-axis milling on a <b>Siemens 810D</b> (G/M code), with CAM in PowerMill and CAD in Inventor.',
     points:['Ran the workshop independently after one month of training','3-axis CNC milling on a Siemens 810D controller (G/M code)','CAM in Autodesk PowerMill, CAD in Autodesk Inventor','Produced fixtures and engine parts','Plastic injection moulds, including in cast iron','Reverse-engineered parts','Related projects: competition brake disc and wind-tunnel flange, both CNC-machined'],
     facts:[['Role','CNC Programmer & Machinist (Co-op)'],['Where','Independent workshop, Iran'],['When','Jul 2021 – Mar 2022'],['Software','PowerMill · Inventor']],
-    tags:['CNC / CAM','Reverse Engineering','Tooling'], photos:4 },
+    tags:['CNC / CAM','Reverse Engineering','Tooling'],
+    coverAlt:'DMC 635 V CNC milling machine in the workshop',
+    gallery:[
+      {alt:'Engraving a logo on a CNC-milled part'},
+      {alt:'Milling with coolant'},
+      {alt:'Drilling a part held in the vise'},
+      {alt:'Machining a large steel block'},
+      {alt:'Competition brake disc on the machine table'},
+      {alt:'The finished cross-drilled brake disc'},
+      {alt:'The brake disc fitted on the car'},
+      {alt:'NACA 0015 wing section with pressure taps'},
+      {alt:'TU5 torque plate, machined on the CNC'},
+      {alt:'Parts of the fixture for milling and boring V-engines'},
+      {alt:'The V-engine fixture on the machine'}] },
 
   { id:'simulation', card:true, kind:'Academic · Aerodynamics', date:'',
     name:'Heavy-Duty Truck Drag Reduction', ph:['C<sub style="font-size:.45em">d</sub>','CFD','Truck'],
@@ -602,7 +623,7 @@ const ITEMS = [
 const byId = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const real = id => byId[id].alias ? byId[byId[id].alias] : byId[id];
 const ORDER = ITEMS.filter(i=>!i.alias).map(i=>i.id);
-const IMG_VERSION = '2026-12-01d';   // bump whenever photos in img/ are replaced or renumbered, so browsers don't show stale copies
+const IMG_VERSION = '2026-12-09c';   // bump whenever photos in img/ are replaced or renumbered, so browsers don't show stale copies
 const img = (id,n) => `img/${id}-${n}.jpg?v=${IMG_VERSION}`;
 const galleryOf = it => it.gallery ? it.gallery.map((g,i)=>({n:i+2,...g})) : Array.from({length:it.photos||1},(_,i)=>({n:i+2}));
 const phHTML = p => `<div class="ph"><div class="ring"></div><div class="cap"><span>${p[1]}</span><span></span></div><div class="big">${p[0]}</div><div class="cap"><span></span><span>${p[2]}</span></div></div>`;
