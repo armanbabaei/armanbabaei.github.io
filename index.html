@@ -213,7 +213,9 @@
   .side div:last-child{border-bottom:0}
   .side .label{display:block;margin-bottom:6px}
   .live{display:inline-flex;align-items:center;gap:8px}
-  .live i{width:7px;height:7px;border-radius:50%;background:#86efac;box-shadow:0 0 0 3px rgba(134,239,172,.2)}
+  .live i{width:7px;height:7px;border-radius:50%;background:#86efac;box-shadow:0 0 0 3px rgba(134,239,172,.2);animation:liveBlink 1.6s ease-in-out infinite}
+  @keyframes liveBlink{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(134,239,172,.25)}50%{opacity:.25;box-shadow:0 0 0 7px rgba(134,239,172,0)}}
+  @media (prefers-reduced-motion:reduce){ .live i{animation:none} }
   footer{background:var(--navy);border-top:1px solid #1f5a3a;padding:26px var(--pad);display:flex;justify-content:space-between;align-items:center;font:400 11.5px var(--mono);color:#7fc496}
   footer .social a,footer .social button.copy-email{color:#a8dcb8}
   footer .social button.copy-email:hover,footer .social button.copy-email:focus-visible,footer .social button.copy-email.done{color:var(--accent-2)}
